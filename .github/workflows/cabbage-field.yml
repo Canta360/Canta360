@@ -1,0 +1,27 @@
+name: Cabbage field
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Canta360/cabbage-field@v1
+        with:
+          title: Hi, I’m Canta360.
+          text: |
+            I make apps and developer tools
+            under the name Capitata.
+      - name: Publish to the cabbage-field branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd cabbage-field
+          git init -q -b cabbage-field
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update the cabbage field"
+          gh auth setup-git
+          git push -f "https://github.com/$GITHUB_REPOSITORY.git" cabbage-field
